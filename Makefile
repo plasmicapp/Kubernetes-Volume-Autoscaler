@@ -33,7 +33,7 @@ lint: deps
 	black .
 
 test-local:
-	@echo -e "TODO - Add tests"
+	python3 -m unittest -v
 
 help:
 	@echo -e "Makefile options possible\n------------------------------"
