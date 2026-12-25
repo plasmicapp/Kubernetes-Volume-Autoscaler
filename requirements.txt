@@ -1,3 +1,26 @@
-kubernetes
-packaging
-prometheus-client
+# Every version here is the one installed in the published 1.0.8 image
+# (devopsnirvana/kubernetes-volume-autoscaler:1.0.8, built 2023-10-17),
+# so a rebuild gets the same dependencies that image has been running with.
+
+# Imported directly
+kubernetes==28.1.0
+packaging==23.2
+prometheus-client==0.17.1
+requests==2.31.0
+
+# Pulled in by the above
+cachetools==5.3.1
+certifi==2023.7.22
+charset-normalizer==3.3.0
+google-auth==2.23.3
+idna==3.4
+oauthlib==3.2.2
+pyasn1==0.5.0
+pyasn1-modules==0.3.0
+python-dateutil==2.8.2
+PyYAML==6.0.1
+requests-oauthlib==1.3.1
+rsa==4.9
+six==1.16.0
+urllib3==1.26.17
+websocket-client==1.6.4
