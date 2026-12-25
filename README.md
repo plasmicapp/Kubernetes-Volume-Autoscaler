@@ -352,6 +352,8 @@ The following environment variables are settable during development to alter the
 | VICTORIAMETRICS_COMPAT  | false          | Whether to skip the prometheus check and assume victoriametrics |
 | SCOPE_ORGID_AUTH_HEADER |                | The auth header to set when using Mimir or Cortex see [Mimir docs](https://grafana.com/docs/mimir/latest/references/http-api/#authentication) |
 
+The new size is always rounded up to a whole GiB (and `SCALE_UP_MAX_SIZE` down to one), because block storage is provisioned in whole GiB.  A request that is not a multiple of one leaves the PersistentVolume slightly larger than the claim, which makes the kubelet retry the filesystem resize continuously.
+
 
 # Contributors
 

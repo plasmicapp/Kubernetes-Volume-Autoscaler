@@ -158,6 +158,9 @@ def printHeaderAndConfiguration():
     print("-------------------------------------------------------------------------------------------------------------")
 
 
+# Sizes we ask Kubernetes for are always a multiple of this
+GIBIBYTE = 1024 ** 3
+
 # Figure out how many bytes to scale to based on the original size, scale up percent, minimum increment and maximum size
 def calculateBytesToScaleTo(original_size, scale_up_percent, min_increment, max_increment, maximum_size):
     try:
@@ -172,12 +175,17 @@ def calculateBytesToScaleTo(original_size, scale_up_percent, min_increment, max_
             # Using default scale up if too large
             resize_to_bytes = original_size + max_increment
 
-        # Now check if it is too large overall (max disk size)
+        # Round up to a whole GiB.  Block storage is provisioned in whole GiB, so a
+        # request that isn't a multiple of one leaves the PV larger than the PVC,
+        # and the kubelet then retries the filesystem resize forever
+        resize_to_bytes = -(-resize_to_bytes // GIBIBYTE) * GIBIBYTE
+
+        # Now check if it is too large overall (max disk size), keeping to a whole GiB
         if resize_to_bytes > maximum_size:
-            resize_to_bytes = maximum_size
+            resize_to_bytes = (maximum_size // GIBIBYTE) * GIBIBYTE
 
         # Now check if we're already maxed (16TB?) then we don't need to complete this scale activity
-        if original_size == resize_to_bytes:
+        if resize_to_bytes <= original_size:
             return False
 
         # If we're good, send back our resizeto byets
